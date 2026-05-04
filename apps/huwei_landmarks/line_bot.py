@@ -101,6 +101,9 @@ def handle_image_message(image_bytes: bytes) -> str:
     if "error" in result:
         return f"辨識失敗：{result['error']}"
 
+    if result.get("name") == "unknown":
+        return "這張照片不像虎尾的地標，要不要再重新傳一張地標照片給我呢？🧐"
+
     name = result.get("name", "未知地點")
     reason = result.get("reason", "")
     confidence = result.get("confidence", "")
